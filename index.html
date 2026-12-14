@@ -76,6 +76,9 @@ button,input{font:inherit;color:inherit}
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 17.800 8.800 4.600 4.600 0 0 1 17 18z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.500A3 3 0 0 0 8 10.500M16 6h3v1.500a3 3 0 0 1-3 3M12 13v4M8.500 20h7M10 17h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.800A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a15 15 0 0 1-3 3.700M6.400 7.600A15 15 0 0 0 2.500 12S6 18.500 12 18.500c1.400 0 2.600-.3 3.700-.8M9.900 9.900a3 3 0 0 0 4.200 4.200"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.500"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9.500 12h5M9.500 16h5"/></symbol>
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="nosoda" viewBox="0 0 64 64">
   <circle cx="32" cy="32" r="31" fill="#fff"/>
@@ -308,6 +311,29 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
 .btn.main.big{background:var(--grad);color:#fff;box-shadow:0 12px 24px -12px rgba(47,107,255,.8)}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-220%);opacity:0;visibility:hidden;z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .35s,opacity .35s,visibility .35s;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
 #toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.sy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sy-head h2{margin:0}
+.sy-badge{font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.sy-badge[data-s="ok"]{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.sy-badge[data-s="err"]{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.sy-badge[data-s="busy"]{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+.sy-f{display:grid;gap:6px}
+.sy-f .lbl{font-size:14px;color:var(--ink);font-weight:500}
+.sy-in{display:flex;gap:6px;align-items:stretch}
+.sy-in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 12px;min-height:48px;font-size:16px;letter-spacing:.04em}
+.sy-in input:placeholder-shown{letter-spacing:0}
+.ibtn{flex:none;width:48px;min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:12px;display:grid;place-items:center;cursor:pointer}
+.ibtn:active{background:var(--soft)}
+.ibtn .ic{width:20px;height:20px}
+.sy-help{font-size:13px;color:var(--muted);margin:0}
+.sy-sum{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sy-sum .ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.sy-sum b{font-family:var(--font-d);font-size:15px;font-weight:600}
+.sy-sum small{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.sy-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.sy-st{font-size:13px;color:var(--muted);margin:0;min-height:20px}
+#syConn[hidden],#syForm[hidden],#btnSyncCancel[hidden]{display:none!important}
 </style>
 
 <header class="top">
@@ -450,18 +476,44 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
 </section>
 
 <section class="card" aria-label="ซิงก์ Google Sheet">
-  <h2 class="h-ic"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg>ซิงก์ Google Sheet</h2>
+  <div class="sy-head">
+    <h2 class="h-ic"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg>ซิงก์ Google Sheet</h2>
+    <span class="sy-badge" id="syBadge" data-s="off">ยังไม่เชื่อมต่อ</span>
+  </div>
   <div class="set" style="margin-top:0">
-    <label for="syUrl">https://script.google.com/macros/s/AKfycbz4QP9PSba1VbhUhuTg8yE-an1VSNSHZagZ1J4_q9jHN_lEgQaFCAlV1DiIqbsGrcK_yg/exec
-      <input id="syUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-    </label>
-    <label for="syToken">2525
-      <input id="syToken" type="password" autocomplete="off" placeholder="รหัสที่ตั้งไว้">
-    </label>
-    <button class="btn main" id="btnSyncSave" style="min-height:50px">บันทึกและซิงก์ตอนนี้</button>
-    <button class="reset" id="btnSyncNow">ซิงก์อีกครั้ง</button>
-    <button class="reset" id="btnSyncOff">ตัดการเชื่อมต่อ</button>
-    <p class="tip" id="syStatus" role="status">ยังไม่ได้เชื่อมต่อ</p>
+    <div id="syConn" hidden class="set" style="margin:0">
+      <div class="sy-sum">
+        <span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
+        <div class="ct"><b>เชื่อมต่อ Google Sheet แล้ว</b><small id="syMask"></small></div>
+      </div>
+      <button class="btn main" id="btnSyncNow" style="min-height:50px">ซิงก์ตอนนี้</button>
+      <div class="sy-row2">
+        <button class="reset" id="btnSyncEdit">แก้ไขการเชื่อมต่อ</button>
+        <button class="reset" id="btnSyncOff">ตัดการเชื่อมต่อ</button>
+      </div>
+    </div>
+    <div id="syForm" class="set" style="margin:0">
+      <div class="sy-f">
+        <label class="lbl" for="syUrl">ลิงก์ Web App ของ Apps Script</label>
+        <div class="sy-in">
+          <input id="syUrl" type="password" name="sy-link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="วางลิงก์ที่ลงท้าย /exec">
+          <button type="button" class="ibtn" id="btnPasteUrl" aria-label="วางลิงก์จากคลิปบอร์ด"><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg></button>
+          <button type="button" class="ibtn" id="btnEyeUrl" aria-label="แสดงลิงก์"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <div class="sy-f">
+        <label class="lbl" for="syToken">รหัสผ่านซิงก์</label>
+        <div class="sy-in">
+          <input id="syToken" type="password" name="sy-code" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="รหัสเดียวกับ TOKEN ใน Code.gs">
+          <button type="button" class="ibtn" id="btnPasteTok" aria-label="วางรหัสจากคลิปบอร์ด"><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg></button>
+          <button type="button" class="ibtn" id="btnEyeTok" aria-label="แสดงรหัส"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <p class="sy-help">ทั้งสองช่องซ่อนเป็นจุดไว้ กดรูปตาเพื่อตรวจ กดรูปคลิปบอร์ดเพื่อวางจากที่คัดลอกไว้</p>
+      <button class="btn main" id="btnSyncSave" style="min-height:50px" disabled>บันทึกและซิงก์</button>
+      <button class="reset" id="btnSyncCancel" hidden>ยกเลิก</button>
+    </div>
+    <p class="sy-st" id="syStatus" role="status">ยังไม่ได้เชื่อมต่อ</p>
     <p class="tip">ข้อมูลจะบันทึกลงชีต 3 แผ่น คือ วันที่บันทึก ตั้งค่า และสรุปรายเดือน แอปยังใช้ได้ตอนไม่มีอินเทอร์เน็ต แล้วซิงก์ให้เมื่อออนไลน์</p>
   </div>
 </section>
@@ -881,7 +933,11 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
 
   /* ---- Google Sheet sync (Apps Script) ---- */
   function saveSync(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(sy));}catch(e){}}
-  function syUI(msg){var el=$('syStatus');if(el) el.textContent=msg;}
+  var BADGE={off:'ยังไม่เชื่อมต่อ',ok:'เชื่อมต่อแล้ว',busy:'กำลังซิงก์…',err:'มีปัญหา'};
+  function syUI(msg,state){
+    var el=$('syStatus');if(el) el.textContent=msg;
+    if(state){var b=$('syBadge');b.setAttribute('data-s',state);b.textContent=BADGE[state];}
+  }
   function when(t){
     if(!t) return '';
     var d=new Date(t);return d.getDate()+' '+MONTHS[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
@@ -909,10 +965,10 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
     }
   }
   function doSync(){
-    if(!sy.url||!sy.token){syUI('ยังไม่ได้เชื่อมต่อ');return;}
+    if(!sy.url||!sy.token){syUI('ยังไม่ได้เชื่อมต่อ','off');return;}
     if(syncing){pendingSync=true;return;}
-    if(navigator.onLine===false){syUI('ออฟไลน์อยู่ จะซิงก์ให้เมื่อต่อเน็ตได้');return;}
-    syncing=true;syUI('กำลังซิงก์…');
+    if(navigator.onLine===false){syUI('ออฟไลน์อยู่ จะซิงก์ให้เมื่อต่อเน็ตได้','err');return;}
+    syncing=true;syUI('กำลังซิงก์…','busy');
     var days={};
     Object.keys(st.u).forEach(function(k){days[k]={s:st.days[k]||'',r:st.r[k]==null?null:st.r[k],u:st.u[k]};});
     var body=JSON.stringify({token:sy.token,days:days,settings:{rate:st.rate,goal:st.goal,cravings:st.cravings,start:st.start,su:st.su||0}});
@@ -924,18 +980,64 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
         sy.last=Date.now();saveSync();
         $('inRate').value=st.rate;$('inGoal').value=st.goal||'';
         render();
-        syUI('ซิงก์สำเร็จ '+when(sy.last));
+        syUI('ซิงก์สำเร็จ '+when(sy.last),'ok');
       })
-      .catch(function(e){syUI('ซิงก์ไม่สำเร็จ: '+(e&&e.message?e.message:'ไม่ทราบสาเหตุ')+' (ข้อมูลยังอยู่ในเครื่อง)');})
+      .catch(function(e){syUI('ซิงก์ไม่สำเร็จ: '+(e&&e.message?e.message:'ไม่ทราบสาเหตุ')+' (ข้อมูลยังอยู่ในเครื่อง)','err');})
       .then(function(){syncing=false;if(pendingSync){pendingSync=false;queueSync();}});
   }
+  function syMode(conn){
+    $('syConn').hidden=!conn;$('syForm').hidden=conn;
+    if(conn){
+      $('syMask').textContent='script.google.com/macros/s/••••••••  ·  รหัส ••••••••';
+      ['syUrl','syToken'].forEach(function(id){$(id).type='password';});
+      setEye('btnEyeUrl',false);setEye('btnEyeTok',false);
+    }
+    syDirty();
+  }
+  function setEye(id,show){
+    var b=$(id);b.querySelector('use').setAttribute('href',show?'#i-eyeoff':'#i-eye');
+    b.setAttribute('aria-label',(show?'ซ่อน':'แสดง')+(id==='btnEyeUrl'?'ลิงก์':'รหัส'));
+  }
+  function eye(inId,btnId){
+    var i=$(inId),show=i.type==='password';
+    i.type=show?'text':'password';setEye(btnId,show);
+  }
+  function syDirty(){
+    var u=$('syUrl').value.trim(),t=$('syToken').value.trim();
+    $('btnSyncSave').disabled=!(u&&t&&(u!==sy.url||t!==sy.token));
+  }
+  function pasteTo(id){
+    if(!navigator.clipboard||!navigator.clipboard.readText){syUI('เครื่องนี้ไม่รองรับปุ่มวาง ให้กดค้างที่ช่องแล้วเลือก วาง');return;}
+    navigator.clipboard.readText().then(function(t){
+      t=(t||'').trim();
+      if(!t){syUI('คลิปบอร์ดว่างอยู่ ลองคัดลอกใหม่อีกครั้ง');return;}
+      $(id).value=t;syDirty();syUI('วางแล้ว กด บันทึกและซิงก์ ได้เลย');
+    }).catch(function(){syUI('เบราว์เซอร์ไม่อนุญาตให้วางอัตโนมัติ ให้กดค้างที่ช่องแล้วเลือก วาง');});
+  }
+  ['syUrl','syToken'].forEach(function(id){
+    $(id).addEventListener('input',syDirty);
+    $(id).addEventListener('paste',function(){var el=this;setTimeout(function(){el.value=el.value.trim();syDirty();},0);});
+  });
+  $('btnPasteUrl').addEventListener('click',function(){pasteTo('syUrl');});
+  $('btnPasteTok').addEventListener('click',function(){pasteTo('syToken');});
+  $('btnEyeUrl').addEventListener('click',function(){eye('syUrl','btnEyeUrl');});
+  $('btnEyeTok').addEventListener('click',function(){eye('syToken','btnEyeTok');});
   $('syUrl').value=sy.url;$('syToken').value=sy.token;
-  syUI(sy.url?(sy.last?'ซิงก์ล่าสุด '+when(sy.last):'เชื่อมต่อแล้ว รอซิงก์'):'ยังไม่ได้เชื่อมต่อ');
+  syMode(!!(sy.url&&sy.token));
+  syUI(sy.url?(sy.last?'ซิงก์ล่าสุด '+when(sy.last):'เชื่อมต่อแล้ว รอซิงก์'):'ยังไม่ได้เชื่อมต่อ',sy.url?'ok':'off');
   $('btnSyncSave').addEventListener('click',function(){
     var u=$('syUrl').value.trim(),t=$('syToken').value.trim();
-    if(!/^https:\/\/script\.google\.com\//.test(u)){syUI('ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/');return;}
-    if(!t){syUI('กรุณาใส่รหัสผ่านซิงก์');return;}
-    sy.url=u;sy.token=t;saveSync();doSync();
+    if(!/^https:\/\/script\.google\.com\//.test(u)){syUI('ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/','err');return;}
+    if(!t){syUI('กรุณาใส่รหัสผ่านซิงก์','err');return;}
+    sy.url=u;sy.token=t;saveSync();syMode(true);doSync();
+  });
+  $('btnSyncEdit').addEventListener('click',function(){
+    $('syUrl').value=sy.url;$('syToken').value=sy.token;
+    syMode(false);$('btnSyncCancel').hidden=false;$('syUrl').focus();
+  });
+  $('btnSyncCancel').addEventListener('click',function(){
+    $('syUrl').value=sy.url;$('syToken').value=sy.token;syMode(true);
+    syUI(sy.last?'ซิงก์ล่าสุด '+when(sy.last):'เชื่อมต่อแล้ว','ok');
   });
   $('btnSyncNow').addEventListener('click',doSync);
   var offArm=false,offT=null;
@@ -943,7 +1045,9 @@ details.card summary{font-family:var(--font-d);font-weight:600;cursor:pointer;fo
     var b=this;
     if(!offArm){offArm=true;b.classList.add('arm');b.textContent='กดอีกครั้งเพื่อยืนยัน';offT=setTimeout(function(){offArm=false;b.classList.remove('arm');b.textContent='ตัดการเชื่อมต่อ';},4000);return;}
     clearTimeout(offT);offArm=false;b.classList.remove('arm');b.textContent='ตัดการเชื่อมต่อ';
-    sy={url:'',token:'',last:0};saveSync();$('syUrl').value='';$('syToken').value='';syUI('ตัดการเชื่อมต่อแล้ว ข้อมูลใน Google Sheet ยังอยู่');
+    sy={url:'',token:'',last:0};saveSync();$('syUrl').value='';$('syToken').value='';
+    $('btnSyncCancel').hidden=true;syMode(false);
+    syUI('ตัดการเชื่อมต่อแล้ว ข้อมูลใน Google Sheet ยังอยู่','off');
   });
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible') queueSync();});
   window.addEventListener('online',queueSync);
